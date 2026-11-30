@@ -35,3 +35,5 @@ use the editor.
 - Keep reusable portfolio content schemas and rendering separate from studio controls so preview and public pages render the same content.
 - Store theme values as preset identifiers resolved through semantic CSS tokens, never arbitrary tenant CSS.
 - Subscribe to auth identity transitions once in UserProvider to avoid competing session listeners.
+- Keep uploads private and sign only the verified published owner's asset path for public rendering; workspace policy blocks public buckets.
+- Hydrate editor data once per portfolio and reset on identity changes to avoid overwriting unsaved edits or retaining another account's content.

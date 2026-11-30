@@ -15,6 +15,20 @@
       "when": 1795998738662,
       "tag": "0001_protect_tenant_suspension",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796068913316,
+      "tag": "0002_portfolio_media_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796069083010,
+      "tag": "0003_restrict_profile_trigger_execution",
+      "breakpoints": true
     }
   ]
 }

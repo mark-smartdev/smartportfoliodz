@@ -1,8 +1,11 @@
 # Platform roadmap
-- [ ] Portfolio editor, adaptive themes, live preview and projects
-- [ ] Account authentication and persistent user profiles
-- [ ] Public portfolio publishing and contact leads
-- [ ] Role-protected platform administration
+- [x] Portfolio editor, preset themes, live preview, projects, services and testimonials
+- [x] Account authentication and persistent user profiles
+- [x] Public portfolio publishing, private image upload and contact leads
+- [x] Role-protected portfolio listing and suspension controls
 - [ ] Custom hostname provisioning (requires Cloudflare account and domain)
 - [ ] Subscription billing (requires payment provider setup)
-- [ ] Verify core flow and save changes
+- [ ] Email lead notifications (requires sender setup)
+- [ ] Platform traffic analytics (requires published visitor traffic)
+- [x] Verify save/readback, publish, guest contact, inbox, private image rendering, admin suspension and mobile layout using a temporary test account
+- [x] Save changes
