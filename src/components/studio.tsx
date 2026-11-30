@@ -1113,46 +1113,116 @@ function Messages({
 }
 function AdminPanel() {
   const q = useQuery({
-    queryKey: ["admin-portfolios"],
+    queryKey: ["admin-accounts"],
     queryFn: async () => {
       const { data: role } = await supabase.rpc("is_admin");
       if (!role) throw new Error("غير مصرح");
-      const { data, error } = await supabase
-        .from("portfolios")
-        .select("id,slug,published,active,specialty,created_at");
-      if (error) throw error;
-      return data;
+      const [profiles, portfolios] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("id,email,display_name,plan_tier,plan_expires_at,created_at")
+          .order("created_at", { ascending: false }),
+        supabase.from("portfolios").select("id,user_id,slug,published,active"),
+      ]);
+      if (profiles.error) throw profiles.error;
+      if (portfolios.error) throw portfolios.error;
+      return profiles.data.map((pr) => ({
+        ...pr,
+        portfolio: portfolios.data.find((x) => x.user_id === pr.id) ?? null,
+      }));
     },
   });
+  const counts = q.data
+    ? {
+        total: q.data.length,
+        pro: q.data.filter((a) => a.plan_tier === "pro").length,
+        agency: q.data.filter((a) => a.plan_tier === "agency").length,
+        published: q.data.filter((a) => a.portfolio?.published).length,
+      }
+    : null;
   return (
     <div>
-      <h2 className="text-lg mb-5">حسابات البورتفوليو</h2>
+      <h2 className="text-lg mb-5">إدارة الحسابات والاشتراكات</h2>
+      {counts && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          {[
+            ["الحسابات", counts.total],
+            ["Pro", counts.pro],
+            ["Agency", counts.agency],
+            ["منشور", counts.published],
+          ].map(([l, v]) => (
+            <div key={l} className="rounded-lg border border-border p-3">
+              <div className="text-xs text-muted-foreground">{l}</div>
+              <div className="text-xl mt-1">{v}</div>
+            </div>
+          ))}
+        </div>
+      )}
       {q.isError ? (
         <p>غير مصرح بعرض هذه البيانات.</p>
       ) : q.isPending ? (
         <LoaderCircle className="animate-spin" />
       ) : (
-        q.data.map((p) => (
-          <div className="table-row" key={p.id}>
-            <div>
-              <div dir="ltr">{p.slug}</div>
-              <div className="text-muted-foreground text-xs mt-2">
-                {p.specialty} · {p.published ? "منشور" : "مسودة"}
+        q.data.map((a) => (
+          <div className="table-row" key={a.id}>
+            <div className="min-w-0">
+              <div className="truncate">{a.display_name || "—"}</div>
+              <div dir="ltr" className="text-muted-foreground text-xs mt-1 truncate">
+                {a.email} {a.portfolio ? `· /p/${a.portfolio.slug}` : ""}
+              </div>
+              <div className="text-muted-foreground text-xs mt-1">
+                {a.portfolio
+                  ? a.portfolio.published
+                    ? "منشور"
+                    : "مسودة"
+                  : "بدون بورتفوليو"}
+                {a.plan_expires_at
+                  ? ` · ينتهي ${new Date(a.plan_expires_at).toLocaleDateString("ar")}`
+                  : ""}
               </div>
             </div>
-            <Button
-              variant="outline"
-              onClick={async () => {
-                const { error } = await supabase
-                  .from("portfolios")
-                  .update({ active: !p.active })
-                  .eq("id", p.id);
-                if (error) toast.error("تعذر تحديث الحالة");
-                else q.refetch();
-              }}
-            >
-              {p.active ? "تعليق الحساب" : "تفعيل الحساب"}
-            </Button>
+            <div className="flex gap-2 shrink-0 flex-wrap">
+              <select
+                aria-label="خطة الاشتراك"
+                className="rounded-md border border-border bg-transparent px-2 text-sm"
+                value={a.plan_tier}
+                onChange={async (e) => {
+                  const tier = e.target.value;
+                  const expires =
+                    tier === "free"
+                      ? null
+                      : new Date(Date.now() + 30 * 864e5).toISOString();
+                  const { error } = await supabase
+                    .from("profiles")
+                    .update({ plan_tier: tier, plan_expires_at: expires })
+                    .eq("id", a.id);
+                  if (error) toast.error("تعذر تحديث الخطة");
+                  else {
+                    toast.success("تم تحديث الاشتراك");
+                    q.refetch();
+                  }
+                }}
+              >
+                <option value="free">Free</option>
+                <option value="pro">Pro</option>
+                <option value="agency">Agency</option>
+              </select>
+              {a.portfolio && (
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    const { error } = await supabase
+                      .from("portfolios")
+                      .update({ active: !a.portfolio!.active })
+                      .eq("id", a.portfolio!.id);
+                    if (error) toast.error("تعذر تحديث الحالة");
+                    else q.refetch();
+                  }}
+                >
+                  {a.portfolio.active ? "تعليق الحساب" : "تفعيل الحساب"}
+                </Button>
+              )}
+            </div>
           </div>
         ))
       )}

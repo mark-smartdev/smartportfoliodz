@@ -29,6 +29,13 @@
       "when": 1796069083010,
       "tag": "0003_restrict_profile_trigger_execution",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796070405953,
+      "tag": "0004_master_admin_and_plans",
+      "breakpoints": true
     }
   ]
 }

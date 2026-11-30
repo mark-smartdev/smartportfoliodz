@@ -140,20 +140,32 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          created_at: string
           display_name: string
+          email: string | null
           id: string
+          plan_expires_at: string | null
+          plan_tier: string
           preferences: Json
         }
         Insert: {
           avatar_url?: string | null
+          created_at?: string
           display_name?: string
+          email?: string | null
           id: string
+          plan_expires_at?: string | null
+          plan_tier?: string
           preferences?: Json
         }
         Update: {
           avatar_url?: string | null
+          created_at?: string
           display_name?: string
+          email?: string | null
           id?: string
+          plan_expires_at?: string | null
+          plan_tier?: string
           preferences?: Json
         }
         Relationships: []
