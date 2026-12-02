@@ -56,6 +56,14 @@ import {
   slugSchema,
 } from "@/lib/portfolio";
 import type { Tables } from "@/integrations/supabase/types";
+const recommendedThemes: Record<string, string[]> = {
+  developer: ["ember", "violet"],
+  designer: ["violet", "sage"],
+  photographer: ["mono", "sage"],
+  marketing: ["violet", "light"],
+  consultant: ["light", "mono"],
+};
+
 type View = "editor" | "projects" | "themes" | "domains" | "messages" | "overview" | "admin";
 type Theme = "ember" | "sage" | "violet" | "mono" | "light";
 const sectionNames: Record<string, string> = {
@@ -626,35 +634,50 @@ export function Studio() {
                         <Sparkles size={17} className="text-primary" />
                       </div>
                       <div className="theme-grid">
-                        {themes.map((t) => (
-                          <div key={t.id} className="theme-choice" data-active={theme === t.id}>
-                            <div className="theme-thumbnail portfolio" data-theme={t.id} dir="ltr">
-                              <img src={avatarDisplay} alt="" />
-                              <small>{t.name}</small>
-                              <strong>
-                                Alex
-                                <br />
-                                Morgan.
-                              </strong>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              className="theme-name rounded-none h-auto"
-                              onClick={() => {
-                                setTheme(t.id);
-                                setDirty(true);
-                              }}
-                            >
-                              <span>
-                                {t.name}
-                                <span className="block text-[8px] text-muted-foreground mt-1">
-                                  {t.label}
+                        {[...themes]
+                          .sort(
+                            (a, b) =>
+                              Number((recommendedThemes[specialty] ?? []).includes(b.id)) -
+                              Number((recommendedThemes[specialty] ?? []).includes(a.id)),
+                          )
+                          .map((t) => (
+                            <div key={t.id} className="theme-choice" data-active={theme === t.id}>
+                              <div
+                                className="theme-thumbnail portfolio"
+                                data-theme={t.id}
+                                dir="ltr"
+                              >
+                                <img src={avatarDisplay} alt="" />
+                                <small>{t.name}</small>
+                                <strong>
+                                  Alex
+                                  <br />
+                                  Morgan.
+                                </strong>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                className="theme-name rounded-none h-auto"
+                                onClick={() => {
+                                  setTheme(t.id);
+                                  setDirty(true);
+                                }}
+                              >
+                                <span>
+                                  {t.name}
+                                  <span className="block text-[8px] text-muted-foreground mt-1">
+                                    {t.label}
+                                  </span>
+                                  {(recommendedThemes[specialty] ?? []).includes(t.id) && (
+                                    <span className="block text-[9px] text-primary mt-1">
+                                      موصى به لتخصصك
+                                    </span>
+                                  )}
                                 </span>
-                              </span>
-                              {theme === t.id && <Check size={13} className="text-primary" />}
-                            </Button>
-                          </div>
-                        ))}
+                                {theme === t.id && <Check size={13} className="text-primary" />}
+                              </Button>
+                            </div>
+                          ))}
                       </div>
                       <div className="panel-divider" />
                       <h2 className="text-sm">لون الهوية</h2>
@@ -678,6 +701,8 @@ export function Studio() {
                           value={specialty}
                           onChange={(e) => {
                             setSpecialty(e.target.value);
+                            const rec = recommendedThemes[e.target.value];
+                            if (rec?.[0]) setTheme(rec[0] as Theme);
                             setDirty(true);
                           }}
                         >
@@ -1171,11 +1196,7 @@ function AdminPanel() {
                 {a.email} {a.portfolio ? `· /p/${a.portfolio.slug}` : ""}
               </div>
               <div className="text-muted-foreground text-xs mt-1">
-                {a.portfolio
-                  ? a.portfolio.published
-                    ? "منشور"
-                    : "مسودة"
-                  : "بدون بورتفوليو"}
+                {a.portfolio ? (a.portfolio.published ? "منشور" : "مسودة") : "بدون بورتفوليو"}
                 {a.plan_expires_at
                   ? ` · ينتهي ${new Date(a.plan_expires_at).toLocaleDateString("ar")}`
                   : ""}
@@ -1189,9 +1210,7 @@ function AdminPanel() {
                 onChange={async (e) => {
                   const tier = e.target.value;
                   const expires =
-                    tier === "free"
-                      ? null
-                      : new Date(Date.now() + 30 * 864e5).toISOString();
+                    tier === "free" ? null : new Date(Date.now() + 30 * 864e5).toISOString();
                   const { error } = await supabase
                     .from("profiles")
                     .update({ plan_tier: tier, plan_expires_at: expires })
