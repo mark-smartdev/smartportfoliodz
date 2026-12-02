@@ -4,7 +4,8 @@
 - [x] Public portfolio publishing, private image upload and contact leads
 - [x] Role-protected portfolio listing and suspension controls
 - [ ] Custom hostname provisioning (requires Cloudflare account and domain)
-- [ ] Subscription billing (requires payment provider setup)
+- [x] Master admin manages accounts and plan tiers (Free/Pro/Agency)
+- [ ] Online subscription payments (requires payment provider setup)
 - [ ] Email lead notifications (requires sender setup)
 - [ ] Platform traffic analytics (requires published visitor traffic)
 - [x] Verify save/readback, publish, guest contact, inbox, private image rendering, admin suspension and mobile layout using a temporary test account
