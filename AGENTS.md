@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep the public editor at `/` with inline sign-in for saving; public portfolio pages live at `/p/$slug` so visitors get shareable SSR content.
+- Marketing landing lives at `/` and the editor at `/studio` with inline sign-in for saving; public portfolio pages live at `/p/$slug` so visitors get shareable SSR content.
 - Validate portfolio writes in authenticated server functions and derive ownership from middleware; RLS remains the final tenant boundary.
 - Keep reusable portfolio content schemas and rendering separate from studio controls so preview and public pages render the same content.
 - Store theme values as preset identifiers resolved through semantic CSS tokens, never arbitrary tenant CSS.
