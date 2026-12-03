@@ -38,3 +38,4 @@ use the editor.
 - Keep uploads private and sign only the verified published owner's asset path for public rendering; workspace policy blocks public buckets.
 - Hydrate editor data once per portfolio and reset on identity changes to avoid overwriting unsaved edits or retaining another account's content.
 - Plan tiers live on profiles and only admins may change them (enforced by protect_profile_plan trigger); the master email is auto-granted admin in create_profile so the role survives re-signup.
+- Per-user theme customization (accent, font, radius) lives in portfolio content.style as preset ids mapped to CSS data-attributes, so no migration is needed and no tenant CSS is stored.

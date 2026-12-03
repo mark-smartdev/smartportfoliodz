@@ -9,6 +9,31 @@ export const themes = [
   { id: "mono", name: "Monochrome", label: "بسيط · أنيق" },
   { id: "light", name: "Clean Canvas", label: "مضيء · احترافي" },
 ] as const;
+export const accentPresets = [
+  { id: "default", name: "لون القالب", color: "" },
+  { id: "emerald", name: "Emerald", color: "oklch(0.78 0.16 160)" },
+  { id: "violet", name: "Cyber Violet", color: "oklch(0.68 0.2 295)" },
+  { id: "cyan", name: "Electric Cyan", color: "oklch(0.8 0.13 210)" },
+  { id: "coral", name: "Sunset Coral", color: "oklch(0.72 0.17 35)" },
+  { id: "rose", name: "Rose Gold", color: "oklch(0.78 0.09 25)" },
+  { id: "lime", name: "Acid Lime", color: "oklch(0.88 0.2 125)" },
+] as const;
+export const fontPresets = [
+  { id: "default", name: "Space Grotesk", label: "تقني" },
+  { id: "jakarta", name: "Plus Jakarta Sans", label: "عصري" },
+  { id: "outfit", name: "Outfit", label: "بسيط" },
+  { id: "serif", name: "Playfair Display", label: "فاخر" },
+  { id: "mono", name: "JetBrains Mono", label: "برمجي" },
+] as const;
+export const styleSchema = z.object({
+  accent: z
+    .enum(["default", "emerald", "violet", "cyan", "coral", "rose", "lime"])
+    .default("default"),
+  font: z.enum(["default", "jakarta", "outfit", "serif", "mono"]).default("default"),
+  radius: z.enum(["sharp", "soft", "round"]).default("soft"),
+});
+export type PortfolioStyle = z.infer<typeof styleSchema>;
+export const defaultStyle: PortfolioStyle = { accent: "default", font: "default", radius: "soft" };
 export const contentSchema = z.object({
   name: z.string().min(1).max(120),
   headline: z.string().max(200),
@@ -45,6 +70,7 @@ export const contentSchema = z.object({
     .max(20)
     .default([]),
   sections: z.array(z.string()).max(10),
+  style: styleSchema.default(defaultStyle),
 });
 export type PortfolioContent = z.infer<typeof contentSchema>;
 export const slugSchema = z
@@ -101,6 +127,7 @@ export const demoContent: PortfolioContent = {
   ],
   testimonials: [],
   sections: ["about", "services", "projects", "skills", "contact"],
+  style: defaultStyle,
 };
 export const demoProjects: Project[] = [
   {

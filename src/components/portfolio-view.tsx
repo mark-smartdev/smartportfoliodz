@@ -39,7 +39,14 @@ export function PortfolioView({
     if (!error) form.reset();
   }
   return (
-    <div className="portfolio" data-theme={theme} dir="ltr">
+    <div
+      className="portfolio"
+      data-theme={theme}
+      data-accent={content.style?.accent ?? "default"}
+      data-font={content.style?.font ?? "default"}
+      data-radius={content.style?.radius ?? "soft"}
+      dir="ltr"
+    >
       <nav className="portfolio-nav">
         <div className="portfolio-logo">
           <Code2 /> {content.name.toUpperCase().replace(" ", "/")}

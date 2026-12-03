@@ -809,3 +809,146 @@ button {
     }
   }
 }
+
+/* Modern theme layer */
+.portfolio {
+  background:
+    radial-gradient(
+      60% 40% at 85% 0%,
+      color-mix(in oklab, var(--portfolio-accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 30% at 0% 30%,
+      color-mix(in oklab, var(--portfolio-accent) 8%, transparent),
+      transparent 70%
+    ),
+    var(--portfolio-bg);
+  --portfolio-radius: 14px;
+}
+.portfolio[data-radius="sharp"] {
+  --portfolio-radius: 0px;
+}
+.portfolio[data-radius="round"] {
+  --portfolio-radius: 26px;
+}
+.portfolio[data-theme="ember"] {
+  --portfolio-bg: oklch(0.14 0.015 260);
+}
+.portfolio[data-theme="violet"] {
+  --portfolio-bg: oklch(0.13 0.03 290);
+  --portfolio-card: oklch(0.19 0.035 290);
+}
+.portfolio[data-theme="sage"] {
+  --portfolio-bg: oklch(0.15 0.02 170);
+  --portfolio-card: oklch(0.2 0.022 170);
+}
+.portfolio[data-theme="mono"] {
+  --portfolio-bg: oklch(0.1 0 0);
+  --portfolio-card: oklch(0.16 0 0);
+}
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--portfolio-bg) 70%, transparent);
+}
+.portfolio :is(.portfolio-card, [class*="portfolio-"][class*="card"], .portfolio-button, img) {
+  border-radius: var(--portfolio-radius);
+}
+.portfolio [class*="card"] {
+  border: 1px solid color-mix(in oklab, var(--portfolio-fg) 9%, transparent);
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--portfolio-card) 92%, var(--portfolio-accent)),
+    var(--portfolio-card)
+  );
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.portfolio [class*="card"]:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--portfolio-accent) 45%, transparent);
+}
+.portfolio[data-accent="emerald"] {
+  --portfolio-accent: oklch(0.78 0.16 160);
+}
+.portfolio[data-accent="violet"] {
+  --portfolio-accent: oklch(0.68 0.2 295);
+}
+.portfolio[data-accent="cyan"] {
+  --portfolio-accent: oklch(0.8 0.13 210);
+}
+.portfolio[data-accent="coral"] {
+  --portfolio-accent: oklch(0.72 0.17 35);
+}
+.portfolio[data-accent="rose"] {
+  --portfolio-accent: oklch(0.78 0.09 25);
+}
+.portfolio[data-accent="lime"] {
+  --portfolio-accent: oklch(0.88 0.2 125);
+}
+.portfolio[data-font="jakarta"],
+.font-choice[data-font="jakarta"] .font-sample {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.portfolio[data-font="outfit"],
+.font-choice[data-font="outfit"] .font-sample {
+  font-family: "Outfit", sans-serif;
+}
+.portfolio[data-font="serif"],
+.font-choice[data-font="serif"] .font-sample {
+  font-family: "Playfair Display", serif;
+}
+.portfolio[data-font="mono"],
+.font-choice[data-font="mono"] .font-sample {
+  font-family: "JetBrains Mono", monospace;
+}
+.font-choice[data-font="default"] .font-sample {
+  font-family: var(--font-display);
+}
+.accent-swatch[data-accent="default"] {
+  background: conic-gradient(
+    oklch(0.76 0.17 65),
+    oklch(0.84 0.14 145),
+    oklch(0.74 0.15 300),
+    oklch(0.76 0.17 65)
+  );
+}
+.accent-swatch[data-accent="emerald"] {
+  background: oklch(0.78 0.16 160);
+}
+.accent-swatch[data-accent="violet"] {
+  background: oklch(0.68 0.2 295);
+}
+.accent-swatch[data-accent="cyan"] {
+  background: oklch(0.8 0.13 210);
+}
+.accent-swatch[data-accent="coral"] {
+  background: oklch(0.72 0.17 35);
+}
+.accent-swatch[data-accent="rose"] {
+  background: oklch(0.78 0.09 25);
+}
+.accent-swatch[data-accent="lime"] {
+  background: oklch(0.88 0.2 125);
+}
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+.font-choice {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.font-choice[data-active="true"] {
+  border-color: var(--primary);
+}
+.font-sample {
+  font-size: 20px;
+}

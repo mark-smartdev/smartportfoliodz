@@ -51,6 +51,9 @@ import {
   demoProjects,
   themes,
   parseContent,
+  accentPresets,
+  fontPresets,
+  defaultStyle,
   type PortfolioContent,
   type Project,
   slugSchema,
@@ -680,20 +683,70 @@ export function Studio() {
                           ))}
                       </div>
                       <div className="panel-divider" />
-                      <h2 className="text-sm">لون الهوية</h2>
-                      <div className="flex gap-4 mt-5">
-                        {themes.map((t) => (
+                      <div className="section-heading">
+                        <div>
+                          <h2 className="text-sm">خصّص قالبك</h2>
+                          <div className="section-kicker">
+                            تُحفظ تخصيصاتك في ملفك وتظهر في صفحتك العامة.
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => update("style", defaultStyle)}
+                        >
+                          إعادة التعيين
+                        </Button>
+                      </div>
+                      <h3 className="text-xs mt-4">لون التمييز</h3>
+                      <div className="flex flex-wrap gap-3 mt-3">
+                        {accentPresets.map((a) => (
                           <Button
-                            key={t.id}
-                            className={`swatch swatch-${t.id}`}
-                            data-active={theme === t.id}
-                            aria-label={`لون ${t.name}`}
-                            title={t.name}
-                            onClick={() => {
-                              setTheme(t.id);
-                              setDirty(true);
-                            }}
+                            key={a.id}
+                            className="swatch accent-swatch"
+                            data-accent={a.id}
+                            data-active={content.style.accent === a.id}
+                            aria-label={`لون ${a.name}`}
+                            title={a.name}
+                            onClick={() => update("style", { ...content.style, accent: a.id })}
                           />
+                        ))}
+                      </div>
+                      <h3 className="text-xs mt-5">الخط</h3>
+                      <div className="font-grid mt-3">
+                        {fontPresets.map((f) => (
+                          <Button
+                            key={f.id}
+                            variant="outline"
+                            className="font-choice h-auto"
+                            data-font={f.id}
+                            data-active={content.style.font === f.id}
+                            onClick={() => update("style", { ...content.style, font: f.id })}
+                          >
+                            <span className="font-sample">Aa</span>
+                            <span className="text-[9px] text-muted-foreground">
+                              {f.name} · {f.label}
+                            </span>
+                          </Button>
+                        ))}
+                      </div>
+                      <h3 className="text-xs mt-5">شكل الحواف</h3>
+                      <div className="flex gap-2 mt-3">
+                        {(
+                          [
+                            ["sharp", "حادة"],
+                            ["soft", "ناعمة"],
+                            ["round", "دائرية"],
+                          ] as const
+                        ).map(([id, label]) => (
+                          <Button
+                            key={id}
+                            size="sm"
+                            variant={content.style.radius === id ? "default" : "outline"}
+                            onClick={() => update("style", { ...content.style, radius: id })}
+                          >
+                            {label}
+                          </Button>
                         ))}
                       </div>
                       <Field label="التخصص">
