@@ -41,7 +41,7 @@ function ResetPassword() {
         <h1 className="text-2xl mb-6">{done ? "تم تحديث كلمة المرور" : "كلمة مرور جديدة"}</h1>
         {done ? (
           <Button asChild>
-            <Link to="/">العودة إلى Folio Studio</Link>
+            <Link to="/studio">العودة إلى Folio Studio</Link>
           </Button>
         ) : ready ? (
           <form onSubmit={submit}>
@@ -75,7 +75,7 @@ function ResetPassword() {
         ) : (
           <p className="text-muted-foreground leading-7">
             افتح رابط استعادة كلمة المرور المرسل إلى بريدك الإلكتروني.{" "}
-            <Link to="/" className="text-primary">
+            <Link to="/studio" className="text-primary">
               العودة للرئيسية
             </Link>
           </p>
